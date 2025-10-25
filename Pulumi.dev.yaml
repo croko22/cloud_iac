@@ -1,0 +1,8 @@
+config:
+  aws:region: us-east-1
+  cloud_iac:instance_type: t2.micro
+  cloud_iac:key_name: vockey
+  cloud_iac:iam_profile_name: LabInstanceProfile
+  cloud_iac:asg_min_size: 1
+  cloud_iac:asg_max_size: 4
+  cloud_iac:cpu_target_percent: 50.0
