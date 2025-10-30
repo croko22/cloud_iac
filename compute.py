@@ -14,6 +14,7 @@ class AutoscalingSetup:
             user_data_script = f.read()
             
         # 2. Crear la Launch Template
+        # MODIFICADO: Quitamos iam_instance_profile porque LabInstanceProfile no es válido en este sandbox
         self.launch_template = aws.ec2.LaunchTemplate(f"{name_prefix}-lt",
             image_id=ami_id,
             instance_type=config.instance_type,
@@ -21,9 +22,6 @@ class AutoscalingSetup:
             # Codificamos el script leído del archivo
             user_data=base64.b64encode(user_data_script.encode("utf-8")).decode("ascii"),
             vpc_security_group_ids=[vpc_setup.security_group.id],
-            iam_instance_profile=aws.ec2.LaunchTemplateIamInstanceProfileArgs(
-                name=config.iam_profile_name
-            ),
         )
 
         # 3. Crear el Load Balancer (ALB)

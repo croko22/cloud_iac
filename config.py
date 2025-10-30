@@ -1,4 +1,5 @@
 import pulumi
+import pulumi_aws as aws
 
 # Cargamos la configuración del proyecto
 __config = pulumi.Config()
